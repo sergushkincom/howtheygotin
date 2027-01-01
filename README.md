@@ -47,6 +47,8 @@ GitHub Models is not an option here. GitHub retired that service on 30 July 2026
 
 The site only reads `published/`.
 
+The index page also draws a static calendar of published files by incident date. The grid is built in Astro from `published/`. If `drafts/` contains candidate JSON, a toggle can show those days as a lighter layer. There is no client-side data fetch.
+
 ## Add the API key secret
 
 The collector works without a model. It still finds stories and sources.

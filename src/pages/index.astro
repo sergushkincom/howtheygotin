@@ -1,8 +1,21 @@
 ---
+import BreachHeatmap from "../components/BreachHeatmap.astro";
 import Base from "../layouts/Base.astro";
 import { formatDate, loadPublished } from "../lib/breakdowns";
+import { loadDraftDays } from "../lib/drafts";
+import { buildHeatmap, buildYearHeatmap } from "../lib/heatmap";
 
 const files = await loadPublished();
+const drafts = await loadDraftDays();
+const today = new Date().toISOString().slice(0, 10);
+const publishedDays = files.map((file) => ({ date: file.incidentDate, slug: file.slug }));
+const draftDays = drafts.map((draft) => ({ date: draft.date }));
+const recent = buildHeatmap({
+  end: today,
+  published: publishedDays,
+  drafts: draftDays,
+});
+const older = recent.olderYears.map((year) => buildYearHeatmap(year, publishedDays, draftDays));
 ---
 
 <Base
@@ -28,8 +41,15 @@ const files = await loadPublished();
     </div>
   </section>
 
+  <div class="wrap">
+    <BreachHeatmap recent={recent} older={older} hasDrafts={drafts.length > 0} />
+  </div>
+
   <section class="wrap">
-    <h2>Published files</h2>
+    <div class="files-head">
+      <h2>Published files</h2>
+      <button type="button" id="clear-day-filter" class="clear-filter" hidden>Show all files</button>
+    </div>
     {
       files.length === 0 ? (
         <p>No published files yet.</p>
@@ -45,7 +65,7 @@ const files = await loadPublished();
           </thead>
           <tbody>
             {files.map((file) => (
-              <tr>
+              <tr id={`file-${file.slug}`} data-incident-date={file.incidentDate}>
                 <td class="meta">{formatDate(file.incidentDate)}</td>
                 <td>
                   <a class="title" href={`/files/${file.slug}`}>

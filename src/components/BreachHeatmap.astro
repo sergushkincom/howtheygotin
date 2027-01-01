@@ -1,0 +1,270 @@
+---
+import type { HeatmapModel } from "../lib/heatmap";
+import { formatDate } from "../lib/breakdowns";
+
+interface Props {
+  recent: HeatmapModel;
+  older: HeatmapModel[];
+  hasDrafts: boolean;
+}
+
+const { recent, older, hasDrafts } = Astro.props;
+const weekdayLabels = ["", "Mon", "", "Wed", "", "Fri", ""];
+
+function cellLabel(date: string, published: number, drafts: number): string {
+  const publishedText =
+    published === 0 ? "no published files" : `${published} published file${published === 1 ? "" : "s"}`;
+  const draftText = drafts > 0 ? `, ${drafts} draft candidate${drafts === 1 ? "" : "s"}` : "";
+  return `${formatDate(date)}: ${publishedText}${draftText}`;
+}
+---
+
+<section class="heatmap" aria-labelledby="heatmap-heading">
+  <div class="heatmap-head">
+    <div>
+      <p class="kicker">Disclosure calendar</p>
+      <h2 id="heatmap-heading">When the files land</h2>
+      <p class="heatmap-range">
+        Last 12 months, {formatDate(recent.start)} to {formatDate(recent.end)}.
+        {
+          recent.publishedTotal === 0
+            ? " No published files fall in this window."
+            : ` ${recent.publishedTotal} published file${recent.publishedTotal === 1 ? "" : "s"} in this window.`
+        }
+      </p>
+    </div>
+    {
+      hasDrafts && (
+        <label class="heatmap-toggle">
+          <input type="checkbox" id="draft-layer-toggle" />
+          Show draft candidates
+        </label>
+      )
+    }
+  </div>
+
+  {
+    recent.publishedTotal === 0 && older.length > 0 && (
+      <p class="heatmap-empty">
+        The past year is quiet on this site. The published record currently starts in{" "}
+        {older.map((grid) => grid.start.slice(0, 4)).join(", ")}.
+      </p>
+    )
+  }
+
+  <div class="heatmap-panel">
+    <div class="heatmap-scroll" tabindex="0" aria-label="Breach calendar for the last 12 months">
+      <div class="heatmap-months" aria-hidden="true">
+        <span class="heatmap-gutter"></span>
+        {recent.weeks.map((week) => <span>{week.monthLabel ?? ""}</span>)}
+      </div>
+      <div class="heatmap-body">
+        <div class="heatmap-weekdays" aria-hidden="true">
+          {weekdayLabels.map((label) => <span>{label}</span>)}
+        </div>
+        <div
+          class="heatmap-grid"
+          role="grid"
+          aria-label="Published breaches by day for the last 12 months"
+          data-heatmap-grid
+        >
+          {
+            recent.weeks.map((week) => (
+              <div class="heatmap-week" role="row">
+                {week.days.map((day) =>
+                  day.inRange ? (
+                    day.published > 0 ? (
+                      <a
+                        class={`heatmap-cell level-${day.level}`}
+                        role="gridcell"
+                        href={`#file-${day.slugs[0]}`}
+                        data-date={day.date}
+                        data-published={day.published}
+                        data-drafts={day.drafts}
+                        data-slugs={day.slugs.join(",")}
+                        aria-label={cellLabel(day.date, day.published, day.drafts)}
+                        title={cellLabel(day.date, day.published, day.drafts)}
+                      />
+                    ) : (
+                      <button
+                        class={`heatmap-cell level-0${day.drafts > 0 ? " has-draft" : ""}`}
+                        role="gridcell"
+                        type="button"
+                        data-date={day.date}
+                        data-published={day.published}
+                        data-drafts={day.drafts}
+                        aria-label={cellLabel(day.date, day.published, day.drafts)}
+                        title={cellLabel(day.date, day.published, day.drafts)}
+                      />
+                    )
+                  ) : (
+                    <span class="heatmap-cell is-pad" role="gridcell" aria-hidden="true" />
+                  ),
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <p class="heatmap-tip" id="heatmap-tip" aria-live="polite">&nbsp;</p>
+    <div class="heatmap-legend" aria-hidden="true">
+      <span>Less</span>
+      <span class="heatmap-cell level-0"></span>
+      <span class="heatmap-cell level-1"></span>
+      <span class="heatmap-cell level-2"></span>
+      <span class="heatmap-cell level-3"></span>
+      <span class="heatmap-cell level-4"></span>
+      <span>More</span>
+    </div>
+  </div>
+
+  {
+    older.map((grid) => (
+      <div class="heatmap-panel heatmap-year">
+        <h3>{grid.start.slice(0, 4)}</h3>
+        <p class="heatmap-range">
+          Published files from {formatDate(grid.start)} to {formatDate(grid.end)}.
+        </p>
+        <div class="heatmap-scroll" tabindex="0" aria-label={`Breach calendar for ${grid.start.slice(0, 4)}`}>
+          <div class="heatmap-months" aria-hidden="true">
+            <span class="heatmap-gutter"></span>
+            {grid.weeks.map((week) => <span>{week.monthLabel ?? ""}</span>)}
+          </div>
+          <div class="heatmap-body">
+            <div class="heatmap-weekdays" aria-hidden="true">
+              {weekdayLabels.map((label) => <span>{label}</span>)}
+            </div>
+            <div
+              class="heatmap-grid"
+              role="grid"
+              aria-label={`Published breaches by day in ${grid.start.slice(0, 4)}`}
+              data-heatmap-grid
+            >
+              {grid.weeks.map((week) => (
+                <div class="heatmap-week" role="row">
+                  {week.days.map((day) =>
+                    day.inRange ? (
+                      day.published > 0 ? (
+                        <a
+                          class={`heatmap-cell level-${day.level}`}
+                          role="gridcell"
+                          href={`#file-${day.slugs[0]}`}
+                          data-date={day.date}
+                          data-published={day.published}
+                          data-drafts={day.drafts}
+                          data-slugs={day.slugs.join(",")}
+                          aria-label={cellLabel(day.date, day.published, day.drafts)}
+                          title={cellLabel(day.date, day.published, day.drafts)}
+                        />
+                      ) : (
+                        <button
+                          class={`heatmap-cell level-0${day.drafts > 0 ? " has-draft" : ""}`}
+                          role="gridcell"
+                          type="button"
+                          data-date={day.date}
+                          data-published={day.published}
+                          data-drafts={day.drafts}
+                          aria-label={cellLabel(day.date, day.published, day.drafts)}
+                          title={cellLabel(day.date, day.published, day.drafts)}
+                        />
+                      )
+                    ) : (
+                      <span class="heatmap-cell is-pad" role="gridcell" aria-hidden="true" />
+                    ),
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<script>
+  const tip = document.getElementById("heatmap-tip");
+  const toggle = document.getElementById("draft-layer-toggle") as HTMLInputElement | null;
+  const grids = [...document.querySelectorAll<HTMLElement>("[data-heatmap-grid]")];
+
+  function showTip(el: HTMLElement) {
+    if (!tip) return;
+    tip.textContent = el.getAttribute("aria-label") ?? "";
+  }
+
+  function hideTip() {
+    if (!tip) return;
+    tip.textContent = "\u00a0";
+  }
+
+  function filterDay(date: string) {
+    const rows = [...document.querySelectorAll<HTMLElement>("[data-incident-date]")];
+    let first: HTMLElement | null = null;
+    for (const row of rows) {
+      const match = row.dataset.incidentDate === date;
+      row.hidden = !match;
+      if (match && !first) first = row;
+    }
+    const clear = document.getElementById("clear-day-filter");
+    if (clear) clear.hidden = false;
+    first?.scrollIntoView({ block: "nearest" });
+    if (first?.id) history.replaceState(null, "", `#${first.id}`);
+  }
+
+  function clearFilter() {
+    for (const row of document.querySelectorAll<HTMLElement>("[data-incident-date]")) {
+      row.hidden = false;
+    }
+    const clear = document.getElementById("clear-day-filter");
+    if (clear) clear.hidden = true;
+  }
+
+  for (const grid of grids) {
+    const cells = [...grid.querySelectorAll<HTMLElement>(".heatmap-cell[data-date]")];
+    cells.forEach((cell, index) => {
+      cell.tabIndex = index === 0 ? 0 : -1;
+      cell.addEventListener("mouseenter", () => showTip(cell));
+      cell.addEventListener("focus", () => showTip(cell));
+      cell.addEventListener("mouseleave", hideTip);
+      cell.addEventListener("blur", hideTip);
+      cell.addEventListener("click", (event) => {
+        const published = Number(cell.dataset.published ?? "0");
+        if (published > 0 && cell.dataset.date) {
+          event.preventDefault();
+          filterDay(cell.dataset.date);
+        }
+      });
+      cell.addEventListener("keydown", (event) => {
+        const key = event.key;
+        const cols = 7;
+        let next = index;
+        if (key === "ArrowRight") next = Math.min(cells.length - 1, index + cols);
+        else if (key === "ArrowLeft") next = Math.max(0, index - cols);
+        else if (key === "ArrowDown") next = Math.min(cells.length - 1, index + 1);
+        else if (key === "ArrowUp") next = Math.max(0, index - 1);
+        else return;
+        event.preventDefault();
+        const target = cells[next];
+        if (!target) return;
+        cells.forEach((c) => {
+          c.tabIndex = -1;
+        });
+        target.tabIndex = 0;
+        target.focus();
+      });
+    });
+  }
+
+  toggle?.addEventListener("change", () => {
+    document.querySelector(".heatmap")?.classList.toggle("show-drafts", toggle.checked);
+  });
+
+  document.getElementById("clear-day-filter")?.addEventListener("click", clearFilter);
+
+  if (location.hash.startsWith("#file-")) {
+    const row = document.getElementById(location.hash.slice(1));
+    const date = row?.dataset.incidentDate;
+    if (date) filterDay(date);
+  }
+</script>

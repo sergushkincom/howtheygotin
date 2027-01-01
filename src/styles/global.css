@@ -375,6 +375,198 @@ main {
   margin: 0 0 1rem;
 }
 
+.heatmap {
+  padding: 1.8rem 0 0.4rem;
+}
+
+.heatmap-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.heatmap h2 {
+  margin-top: 0;
+}
+
+.heatmap h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.35rem;
+  margin: 0 0 0.3rem;
+}
+
+.heatmap-range,
+.heatmap-empty {
+  color: var(--muted);
+  max-width: var(--measure);
+  margin: 0 0 1rem;
+}
+
+.heatmap-empty {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.8rem;
+}
+
+.heatmap-toggle {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.heatmap-panel {
+  margin: 0 0 1.6rem;
+}
+
+.heatmap-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+}
+
+.heatmap-months,
+.heatmap-grid {
+  display: flex;
+  gap: 3px;
+}
+
+.heatmap-months {
+  margin-left: 2.1rem;
+  min-height: 1.1rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.heatmap-months span,
+.heatmap-week {
+  width: 11px;
+  flex: 0 0 11px;
+}
+
+.heatmap-months span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.heatmap-months span:not(:empty) {
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.heatmap-gutter {
+  display: none;
+}
+
+.heatmap-body {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.heatmap-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 11px);
+  gap: 3px;
+  width: 1.7rem;
+  flex: 0 0 1.7rem;
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  z-index: 1;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  line-height: 11px;
+}
+
+.heatmap-week {
+  display: grid;
+  grid-template-rows: repeat(7, 11px);
+  gap: 3px;
+}
+
+.heatmap-cell {
+  display: block;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid #d8d0c2;
+  background: #ebe4d6;
+  text-decoration: none;
+}
+
+button.heatmap-cell {
+  cursor: default;
+}
+
+a.heatmap-cell {
+  cursor: pointer;
+}
+
+.heatmap-cell.level-1 { background: #e4c2b6; border-color: #d7b0a3; }
+.heatmap-cell.level-2 { background: #c97a64; border-color: #b86a55; }
+.heatmap-cell.level-3 { background: #a34430; border-color: #8d3828; }
+.heatmap-cell.level-4 { background: #9c2f1b; border-color: #6f2114; }
+
+.heatmap-cell.is-pad {
+  visibility: hidden;
+}
+
+.heatmap.show-drafts .heatmap-cell.has-draft {
+  box-shadow: inset 0 0 0 1px #6f2114;
+  background: #f0ddd4;
+}
+
+.heatmap-tip {
+  min-height: 1.3rem;
+  margin: 0.55rem 0 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.files-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.clear-filter {
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+}
+
+.ledger tr[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heatmap-cell,
+  .heatmap-scroll {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
 @media (max-width: 800px) {
   .hero-grid,
   .timeline li {
