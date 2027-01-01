@@ -4,14 +4,14 @@ import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 
 const root = path.resolve(".");
-const fontRegular = await readFile(path.join(root, "assets/fonts/LiberationSerif-Regular.ttf"));
-const fontBold = await readFile(path.join(root, "assets/fonts/LiberationSerif-Bold.ttf"));
-const fontSans = await readFile(path.join(root, "assets/fonts/LiberationSans-Regular.ttf"));
+const fontRegular = await readFile(path.join(root, "assets/fonts/Inter-Regular.ttf"));
+const fontMedium = await readFile(path.join(root, "assets/fonts/Inter-Medium.ttf"));
+const fontSemi = await readFile(path.join(root, "assets/fonts/Inter-SemiBold.ttf"));
 
 const fonts = [
-  { name: "Liberation Serif", data: fontRegular, weight: 400, style: "normal" },
-  { name: "Liberation Serif", data: fontBold, weight: 700, style: "normal" },
-  { name: "Liberation Sans", data: fontSans, weight: 400, style: "normal" },
+  { name: "Inter", data: fontRegular, weight: 400, style: "normal" },
+  { name: "Inter", data: fontMedium, weight: 500, style: "normal" },
+  { name: "Inter", data: fontSemi, weight: 600, style: "normal" },
 ];
 
 function card({ kicker, title, dek }) {
@@ -23,10 +23,9 @@ function card({ kicker, title, dek }) {
         height: "630px",
         display: "flex",
         flexDirection: "column",
-        backgroundColor: "#f3eee4",
-        color: "#1b1814",
-        padding: "56px 64px",
-        borderLeft: "18px solid #9c2f1b",
+        backgroundColor: "#ffffff",
+        color: "#171717",
+        padding: "64px 72px",
       },
       children: [
         {
@@ -35,20 +34,20 @@ function card({ kicker, title, dek }) {
             style: {
               display: "flex",
               justifyContent: "space-between",
-              width: "1072px",
+              width: "1056px",
             },
             children: [
               {
                 type: "div",
                 props: {
-                  style: { fontFamily: "Liberation Serif", fontSize: 34 },
+                  style: { fontFamily: "Inter", fontSize: 28, fontWeight: 600 },
                   children: "How They Got In",
                 },
               },
               {
                 type: "div",
                 props: {
-                  style: { fontFamily: "Liberation Sans", fontSize: 22, color: "#9c2f1b" },
+                  style: { fontFamily: "Inter", fontSize: 22, color: "#525252", fontWeight: 500 },
                   children: kicker,
                 },
               },
@@ -58,16 +57,18 @@ function card({ kicker, title, dek }) {
         {
           type: "div",
           props: {
-            style: { display: "flex", flexDirection: "column", width: "1072px", marginTop: 88 },
+            style: { display: "flex", flexDirection: "column", width: "1056px", marginTop: 96 },
             children: [
               {
                 type: "div",
                 props: {
                   style: {
-                    fontFamily: "Liberation Serif",
-                    fontSize: title.length > 64 ? 48 : 58,
-                    lineHeight: 1.15,
-                    width: "1072px",
+                    fontFamily: "Inter",
+                    fontSize: title.length > 64 ? 46 : 56,
+                    fontWeight: 600,
+                    lineHeight: 1.12,
+                    letterSpacing: -1.2,
+                    width: "1056px",
                   },
                   children: title,
                 },
@@ -76,12 +77,12 @@ function card({ kicker, title, dek }) {
                 type: "div",
                 props: {
                   style: {
-                    fontFamily: "Liberation Sans",
+                    fontFamily: "Inter",
                     fontSize: 26,
-                    color: "#5e584e",
-                    lineHeight: 1.35,
-                    marginTop: 18,
-                    width: "1072px",
+                    color: "#525252",
+                    lineHeight: 1.4,
+                    marginTop: 22,
+                    width: "1056px",
                   },
                   children: dek,
                 },
@@ -92,7 +93,13 @@ function card({ kicker, title, dek }) {
         {
           type: "div",
           props: {
-            style: { fontFamily: "Liberation Sans", fontSize: 20, color: "#5e584e", width: "1072px", marginTop: 36 },
+            style: {
+              fontFamily: "Inter",
+              fontSize: 20,
+              color: "#737373",
+              width: "1056px",
+              marginTop: 40,
+            },
             children: "howtheygotin.sergushkin.dev",
           },
         },
