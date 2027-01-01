@@ -1,0 +1,219 @@
+{
+  "slug": "okta-support-system-2023",
+  "status": "published",
+  "title": "Okta support files, a saved service-account password, and stolen session tokens",
+  "dek": "How a threat actor got into Okta’s customer support system in 2023, according to Okta’s own root-cause note, and what that access made possible.",
+  "organization": "Okta",
+  "incidentDate": "2023-09-28",
+  "publishedAt": "2027-01-01",
+  "reviewedBy": "Denys Sergushkin",
+  "hnStories": [],
+  "sources": [
+    {
+      "id": "okta-rca",
+      "title": "Unauthorized Access to Okta's Support Case Management System: Root Cause and Remediation",
+      "url": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "publisher": "Okta",
+      "kind": "company",
+      "retrievedAt": "2027-01-01T17:20:00Z"
+    },
+    {
+      "id": "okta-oct",
+      "title": "Tracking Unauthorized Access to Okta's Support System",
+      "url": "https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system/",
+      "publisher": "Okta",
+      "kind": "company",
+      "retrievedAt": "2027-01-01T17:20:00Z"
+    },
+    {
+      "id": "1password",
+      "title": "Okta Support System incident and 1Password",
+      "url": "https://1password.com/blog/okta-incident",
+      "publisher": "1Password",
+      "kind": "company",
+      "retrievedAt": "2027-01-01T17:20:00Z"
+    }
+  ],
+  "whatHappened": [
+    {
+      "claim": "According to Okta, a threat actor accessed customer support files tied to 134 customers between 28 September and 17 October 2023.",
+      "quote": "from September 28, 2023 to October 17, 2023, a threat actor gained unauthorized access to files inside Okta’s customer support system associated with 134 Okta customers, or less than 1% of Okta customers.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, some of those files were HAR archives that contained session tokens usable for session hijacking.",
+      "quote": "Some of these files were HAR files that contained session tokens which could in turn be used for session hijacking attacks.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, the actor used those tokens to hijack legitimate sessions of 5 customers.",
+      "quote": "The threat actor was able to use these session tokens to hijack the legitimate Okta sessions of 5 customers, 3 of whom have shared their own response to this event.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to 1Password, the company detected suspicious activity on the Okta instance it uses for employee-facing apps, and later tied that activity to Okta’s support-system incident.",
+      "quote": "On September 29, we detected suspicious activity on our Okta instance that we use to manage our employee-facing apps.",
+      "sourceUrl": "https://1password.com/blog/okta-incident",
+      "attribution": "according to 1Password"
+    }
+  ],
+  "entryPoint": [
+    {
+      "claim": "According to Okta, the support-system access used a service account whose credentials were stored in that same system.",
+      "quote": "The unauthorized access to Okta’s customer support system leveraged a service account stored in the system itself.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta’s earlier advisory, the activity used a stolen credential to reach the support case management system.",
+      "quote": "Okta Security has identified adversarial activity that leveraged access to a stolen credential to access Okta's support case management system.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system/",
+      "attribution": "according to Okta"
+    }
+  ],
+  "rootCause": [
+    {
+      "claim": "According to Okta, an employee signed in to a personal Google profile in Chrome on an Okta-managed laptop.",
+      "quote": "Okta Security identified that an employee had signed-in to their personal Google profile on the Chrome browser of their Okta-managed laptop.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, the service-account username and password had been saved into that personal Google account.",
+      "quote": "The username and password of the service account had been saved into the employee’s personal Google account.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, the most likely exposure path was compromise of the employee’s personal Google account or personal device.",
+      "quote": "The most likely avenue for exposure of this credential is the compromise of the employee’s personal Google account or personal device.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    }
+  ],
+  "whatMadeItWorse": [
+    {
+      "claim": "According to Okta, the service account could view and update customer support cases.",
+      "quote": "This service account was granted permissions to view and update customer support cases.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, HAR files can carry cookies and session tokens that let someone impersonate a valid user.",
+      "quote": "HAR files can also contain sensitive data, including cookies and session tokens, that malicious actors can use to impersonate valid users.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, investigators missed the downloads for 14 days because opening a case attachment and opening the Files tab produced different log events.",
+      "quote": "For a period of 14 days, while actively investigating, Okta did not identify suspicious downloads in our logs.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, the actor used the Files tab, which generated a different log event than viewing a file from a support case.",
+      "quote": "If a user instead navigates directly to the Files tab in the customer support system, as the threat actor did in this attack, they will instead generate an entirely different log event with a different record ID.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    }
+  ],
+  "whatFixedIt": [
+    {
+      "claim": "According to Okta, the compromised service account was disabled.",
+      "quote": "Okta has disabled the service account in the customer support system.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, Chrome Enterprise was configured so a personal Google profile could not sign in on Okta-managed laptops.",
+      "quote": "Okta has implemented a specific configuration option within Chrome Enterprise that prevents sign-in to Chrome on their Okta-managed laptop using a personal Google profile.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, extra detection and monitoring rules were added for the customer support system.",
+      "quote": "Okta has deployed additional detection and monitoring rules for the customer support system.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, administrator session tokens can now be bound to network location so a network change forces re-authentication.",
+      "quote": "Okta has released session token binding based on network location as a product enhancement to combat the threat of session token theft against Okta administrators.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    }
+  ],
+  "lessons": [
+    {
+      "claim": "According to Okta, customers should sanitize credentials and cookies or session tokens in a HAR file before sharing it.",
+      "quote": "Okta recommends sanitizing all credentials and cookies/session tokens within a HAR file before sharing it.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to Okta, the support case system is separate from the production Okta service, which Okta said was not impacted.",
+      "quote": "the Okta support case management system is separate from the production Okta service, which is fully operational and has not been impacted.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system/",
+      "attribution": "according to Okta"
+    },
+    {
+      "claim": "According to 1Password, no 1Password user data was accessed in the activity it investigated.",
+      "quote": "no 1Password user data was accessed.",
+      "sourceUrl": "https://1password.com/blog/okta-incident",
+      "attribution": "according to 1Password"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2023-09-29",
+      "event": "1Password reported suspicious activity to Okta Support, according to Okta’s timeline.",
+      "quote": "2023-09-29 1Password reports suspicious activity to Okta Support.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "date": "2023-10-13",
+      "event": "BeyondTrust gave Okta a suspicious IP address, according to Okta.",
+      "quote": "On October 13, 2023, BeyondTrust provided Okta Security a suspicious IP address attributed to the threat actor.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    },
+    {
+      "date": "2023-10-17",
+      "event": "Okta disabled the service account and ended its sessions, according to Okta.",
+      "quote": "2023-10-17 Okta Security disables the service account and terminates associated sessions.",
+      "sourceUrl": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+      "attribution": "according to Okta"
+    }
+  ],
+  "attackPath": [
+    {
+      "id": "personal-google",
+      "label": "Personal Google",
+      "detail": "Signed in on Chrome on an Okta-managed laptop"
+    },
+    {
+      "id": "saved-password",
+      "label": "Saved password",
+      "detail": "Username and password stored in the personal Google account"
+    },
+    {
+      "id": "service-account",
+      "label": "Service account",
+      "detail": "Could view and update customer support cases"
+    },
+    {
+      "id": "har-files",
+      "label": "HAR files",
+      "detail": "Support uploads that contained session tokens"
+    },
+    {
+      "id": "session-hijack",
+      "label": "Stolen sessions",
+      "detail": "Tokens used to hijack sessions of 5 customers"
+    }
+  ]
+}
