@@ -1,0 +1,35 @@
+{
+  "name": "howtheygotin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "How attackers actually got in: root-cause breakdowns of security breaches with primary sources",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/generate-og.mjs && astro build",
+    "preview": "astro preview",
+    "lint": "astro check && tsc --noEmit -p pipeline/tsconfig.json && tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "collect": "tsx pipeline/src/cli.ts",
+    "quote-check": "tsx pipeline/src/quote-check-cli.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/newsreader": "^6.0.3",
+    "@fontsource/source-sans-3": "^6.0.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.5.8",
+    "satori": "^0.67.2",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

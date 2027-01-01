@@ -1,0 +1,32 @@
+---
+import type { Claim } from "../lib/breakdowns";
+
+interface Props {
+  title: string;
+  claims: Claim[];
+}
+
+const { title, claims } = Astro.props;
+---
+
+{
+  claims.length > 0 && (
+    <section>
+      <h2>{title}</h2>
+      {claims.map((item) => (
+        <article class="finding">
+          <p>{item.claim}</p>
+          <blockquote>
+            “{item.quote}”
+            <footer>
+              {item.attribution}.{" "}
+              <a href={item.sourceUrl} rel="noopener noreferrer">
+                Source
+              </a>
+            </footer>
+          </blockquote>
+        </article>
+      ))}
+    </section>
+  )
+}

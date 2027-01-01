@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import { formatDate, loadPublished } from "../lib/breakdowns";
+
+const files = await loadPublished();
+---
+
+<Base
+  title="How They Got In"
+  description="Root-cause breakdowns of security breaches. Every claim has a verbatim quote and a link to a primary source."
+  path="/"
+  image="/og/default.png"
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Incident files</p>
+        <h1>Most breach stories stop at the company name.</h1>
+        <p class="lede">
+          These files start from the primary sources people link on Hacker News: the company’s own report,
+          a regulator filing, a researcher write-up. Each claim keeps the original sentence and a link.
+        </p>
+      </div>
+      <aside class="hero-note">
+        Nothing here is auto-published. A daily job collects candidates into drafts. Denys Sergushkin
+        reviews every file before it appears on this site.
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Published files</h2>
+    {
+      files.length === 0 ? (
+        <p>No published files yet.</p>
+      ) : (
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>File</th>
+              <th>Organization</th>
+              <th>Entry point</th>
+            </tr>
+          </thead>
+          <tbody>
+            {files.map((file) => (
+              <tr>
+                <td class="meta">{formatDate(file.incidentDate)}</td>
+                <td>
+                  <a class="title" href={`/files/${file.slug}`}>
+                    {file.title}
+                  </a>
+                  <div class="meta">{file.dek}</div>
+                </td>
+                <td>{file.organization}</td>
+                <td class="meta">{file.attackPath.map((s) => s.label).join(" → ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+  </section>
+</Base>

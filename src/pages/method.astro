@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Method"
+  description="How How They Got In finds primary sources, checks quotes, and keeps drafts unpublished until review."
+  path="/method"
+  image="/og/method.png"
+>
+  <section class="wrap hero">
+    <p class="kicker">Method</p>
+    <h1>How a file gets made</h1>
+    <div class="prose">
+      <p>
+        A GitHub Action reads recent Hacker News stories about breaches, incidents, postmortems,
+        ransomware, and leaks. It clusters duplicate posts, then collects links from the story URL
+        and the comment tree.
+      </p>
+      <p>
+        Sources are ranked: the company’s own domain first, then regulators such as an SEC Form 8-K
+        Item 1.05 filing, then security researchers. If no primary source is up yet, the candidate
+        stays marked waiting. The job does not guess an entry point.
+      </p>
+      <p>
+        An optional model step can draft a structured breakdown. It runs only when a repository
+        secret with an API key is present. The model gets no tools. Fetched page text is treated as
+        untrusted. Any claim whose quote is not found in that text is dropped.
+      </p>
+      <p>
+        Drafts land in a pull request. Publication happens only after review. The public site reads
+        the <code>published/</code> folder and nothing else.
+      </p>
+    </div>
+  </section>
+</Base>

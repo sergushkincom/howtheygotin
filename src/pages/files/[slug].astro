@@ -1,0 +1,86 @@
+---
+import AttackPath from "../../components/AttackPath.astro";
+import ClaimList from "../../components/ClaimList.astro";
+import Base from "../../layouts/Base.astro";
+import { formatDate, loadPublished } from "../../lib/breakdowns";
+
+export async function getStaticPaths() {
+  const files = await loadPublished();
+  return files.map((file) => ({
+    params: { slug: file.slug },
+    props: { file },
+  }));
+}
+
+const { file } = Astro.props;
+---
+
+<Base
+  title={file.title}
+  description={file.dek}
+  path={`/files/${file.slug}`}
+  image={`/og/${file.slug}.png`}
+>
+  <article class="wrap case-head">
+    <p class="kicker">File · {file.organization}</p>
+    <h1>{file.title}</h1>
+    <div class="case-meta">
+      <span>Incident date: {formatDate(file.incidentDate)}</span>
+      {file.publishedAt && <span>Published: {formatDate(file.publishedAt)}</span>}
+      {file.reviewedBy && <span>Reviewed by {file.reviewedBy}</span>}
+    </div>
+    <p class="lede">{file.dek}</p>
+    {file.sampleNote && <p class="hero-note">{file.sampleNote}</p>}
+
+    <AttackPath steps={file.attackPath} />
+
+    <ClaimList title="What happened" claims={file.whatHappened} />
+    <ClaimList title="Entry point" claims={file.entryPoint} />
+    <ClaimList title="Root cause" claims={file.rootCause} />
+    <ClaimList title="What made it worse" claims={file.whatMadeItWorse} />
+    <ClaimList title="What fixed it" claims={file.whatFixedIt} />
+
+    {
+      file.timeline.length > 0 && (
+        <section>
+          <h2>Timeline</h2>
+          <ol class="timeline">
+            {file.timeline.map((item) => (
+              <li>
+                <time datetime={item.date}>{formatDate(item.date)}</time>
+                <div>
+                  <p>{item.event}</p>
+                  <blockquote>
+                    “{item.quote}”
+                    <footer>
+                      {item.attribution}.{" "}
+                      <a href={item.sourceUrl} rel="noopener noreferrer">
+                        Source
+                      </a>
+                    </footer>
+                  </blockquote>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <ClaimList title="Lessons for teams" claims={file.lessons} />
+
+    <section>
+      <h2>Sources</h2>
+      <ul class="sources">
+        {file.sources.map((source) => (
+          <li>
+            {source.publisher}:{" "}
+            <a href={source.url} rel="noopener noreferrer">
+              {source.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</Base>
