@@ -1,0 +1,41 @@
+{
+  "id": "2027-01-02-projectdiscovery-s-ai-agents-shipped-51156914",
+  "status": "needs-review",
+  "createdAt": "2027-01-02T13:55:22.112Z",
+  "organizationGuess": "ProjectDiscovery's AI agents shipped",
+  "stories": [
+    {
+      "id": 51156914,
+      "title": "ProjectDiscovery's AI agents shipped a signed credential stealer in 3 hours",
+      "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+      "createdAt": "2027-01-02T06:09:53Z",
+      "points": 3,
+      "commentCount": 0,
+      "hnUrl": "https://news.ycombinator.com/item?id=51156914"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+      "host": "projectdiscovery.io",
+      "kind": "company",
+      "rank": 1,
+      "foundIn": "story"
+    }
+  ],
+  "primarySources": [
+    {
+      "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+      "host": "projectdiscovery.io",
+      "kind": "company",
+      "rank": 1,
+      "foundIn": "story"
+    }
+  ],
+  "notes": [
+    "Primary sources found. Awaiting review before any publication.",
+    "No LLM_API_KEY secret. Collected candidates and sources only."
+  ],
+  "breakdown": null,
+  "llmUsed": false
+}

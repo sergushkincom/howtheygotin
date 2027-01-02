@@ -1,0 +1,33 @@
+{
+  "id": "2027-01-02-foxit-51148233",
+  "status": "waiting",
+  "createdAt": "2027-01-02T13:55:22.112Z",
+  "organizationGuess": "Foxit",
+  "stories": [
+    {
+      "id": 51148233,
+      "title": "Foxit breach: stolen Entra secrets used for 591 sign-ins in 16 minutes",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-foxit-admin-console-cross-tenant-entra-sec/",
+      "createdAt": "2027-01-01T16:12:23Z",
+      "points": 5,
+      "commentCount": 0,
+      "hnUrl": "https://news.ycombinator.com/item?id=51148233"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-foxit-admin-console-cross-tenant-entra-sec/",
+      "host": "labs.cloudsecurityalliance.org",
+      "kind": "other",
+      "rank": 6,
+      "foundIn": "story"
+    }
+  ],
+  "primarySources": [],
+  "notes": [
+    "No primary source yet (company, regulator, or researcher). Waiting rather than guessing.",
+    "No LLM_API_KEY secret. Collected candidates and sources only."
+  ],
+  "breakdown": null,
+  "llmUsed": false
+}

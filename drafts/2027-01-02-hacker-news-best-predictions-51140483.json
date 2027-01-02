@@ -1,0 +1,33 @@
+{
+  "id": "2027-01-02-hacker-news-best-predictions-51140483",
+  "status": "waiting",
+  "createdAt": "2027-01-02T13:55:22.112Z",
+  "organizationGuess": "Hacker News' best predictions",
+  "stories": [
+    {
+      "id": 51140483,
+      "title": "Hacker News' best predictions for 2027",
+      "url": "https://micjm.com/blog/hacker-news-best-predictions-for-2027/",
+      "createdAt": "2026-12-31T23:58:02Z",
+      "points": 7,
+      "commentCount": 0,
+      "hnUrl": "https://news.ycombinator.com/item?id=51140483"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://micjm.com/blog/hacker-news-best-predictions-for-2027/",
+      "host": "micjm.com",
+      "kind": "other",
+      "rank": 6,
+      "foundIn": "story"
+    }
+  ],
+  "primarySources": [],
+  "notes": [
+    "No primary source yet (company, regulator, or researcher). Waiting rather than guessing.",
+    "No LLM_API_KEY secret. Collected candidates and sources only."
+  ],
+  "breakdown": null,
+  "llmUsed": false
+}

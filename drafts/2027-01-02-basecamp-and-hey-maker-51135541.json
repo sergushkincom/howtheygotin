@@ -1,0 +1,33 @@
+{
+  "id": "2027-01-02-basecamp-and-hey-maker-51135541",
+  "status": "waiting",
+  "createdAt": "2027-01-02T13:55:22.112Z",
+  "organizationGuess": "Basecamp and HEY maker",
+  "stories": [
+    {
+      "id": 51135541,
+      "title": "Basecamp and HEY maker discloses data breach affecting 76,000 accounts",
+      "url": "https://9to5mac.com/2026/12/30/basecamp-and-hey-maker-discloses-data-breach-affecting-76000-accounts/",
+      "createdAt": "2026-12-31T17:06:52Z",
+      "points": 8,
+      "commentCount": 1,
+      "hnUrl": "https://news.ycombinator.com/item?id=51135541"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://9to5mac.com/2026/12/30/basecamp-and-hey-maker-discloses-data-breach-affecting-76000-accounts/",
+      "host": "9to5mac.com",
+      "kind": "other",
+      "rank": 6,
+      "foundIn": "story"
+    }
+  ],
+  "primarySources": [],
+  "notes": [
+    "No primary source yet (company, regulator, or researcher). Waiting rather than guessing.",
+    "No LLM_API_KEY secret. Collected candidates and sources only."
+  ],
+  "breakdown": null,
+  "llmUsed": false
+}

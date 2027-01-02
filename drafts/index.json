@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2027-01-02T13:55:22.112Z",
+  "storyCount": 25,
+  "clusterCount": 23,
+  "llmEnabled": false,
+  "drafts": [
+    {
+      "id": "2027-01-02-this-week-in-security-51157345",
+      "status": "waiting",
+      "organizationGuess": "This Week in Security"
+    },
+    {
+      "id": "2027-01-02-almalinux-bug-tracker-51156722",
+      "status": "needs-review",
+      "organizationGuess": "AlmaLinux bug tracker"
+    },
+    {
+      "id": "2027-01-02-projectdiscovery-ci-51152572",
+      "status": "waiting",
+      "organizationGuess": "ProjectDiscovery CI"
+    },
+    {
+      "id": "2027-01-02-foxit-51148233",
+      "status": "waiting",
+      "organizationGuess": "Foxit"
+    },
+    {
+      "id": "2027-01-02-worst-51144679",
+      "status": "waiting",
+      "organizationGuess": "worst"
+    },
+    {
+      "id": "2027-01-02-eztaxreturn-51139169",
+      "status": "waiting",
+      "organizationGuess": "EzTaxReturn"
+    },
+    {
+      "id": "2027-01-02-hackers-51138271",
+      "status": "waiting",
+      "organizationGuess": "Hackers"
+    },
+    {
+      "id": "2027-01-02-zoho-got-51136979",
+      "status": "waiting",
+      "organizationGuess": "Zoho Got"
+    },
+    {
+      "id": "2027-01-02-basecamp-and-hey-maker-51135541",
+      "status": "waiting",
+      "organizationGuess": "Basecamp and HEY maker"
+    },
+    {
+      "id": "2027-01-02-projectdiscovery-s-ai-agents-shipped-51156914",
+      "status": "needs-review",
+      "organizationGuess": "ProjectDiscovery's AI agents shipped"
+    },
+    {
+      "id": "2027-01-02-we-exposed-customer-account-51147603",
+      "status": "waiting",
+      "organizationGuess": "We exposed customer account"
+    },
+    {
+      "id": "2027-01-02-gandi-net-outage-looks-to-51153254",
+      "status": "needs-review",
+      "organizationGuess": "Gandi.net outage looks to"
+    },
+    {
+      "id": "2027-01-02-meilisearch-security-51137746",
+      "status": "needs-review",
+      "organizationGuess": "Meilisearch Security"
+    },
+    {
+      "id": "2027-01-02-zapier-unauthorized-access-to-51140295",
+      "status": "waiting",
+      "organizationGuess": "Zapier Unauthorized access to"
+    },
+    {
+      "id": "2027-01-02-iphone-exploit-kits-active-51159906",
+      "status": "waiting",
+      "organizationGuess": "iPhone Exploit Kits Active"
+    },
+    {
+      "id": "2027-01-02-d0wnp0ur-exploit-kit-targets-51157433",
+      "status": "waiting",
+      "organizationGuess": "D0wnp0ur Exploit Kit Targets"
+    },
+    {
+      "id": "2027-01-02-ask-hn-why-is-51154811",
+      "status": "waiting",
+      "organizationGuess": "Ask HN Why is"
+    },
+    {
+      "id": "2027-01-02-ukrainian-christmas-tree-in-51151751",
+      "status": "waiting",
+      "organizationGuess": "Ukrainian Christmas Tree in"
+    },
+    {
+      "id": "2027-01-02-pink-ranger-51149312",
+      "status": "waiting",
+      "organizationGuess": "Pink Ranger"
+    },
+    {
+      "id": "2027-01-02-hacker-news-best-predictions-51140483",
+      "status": "waiting",
+      "organizationGuess": "Hacker News' best predictions"
+    },
+    {
+      "id": "2027-01-02-hackers-race-to-exploit-51140421",
+      "status": "waiting",
+      "organizationGuess": "Hackers race to exploit"
+    },
+    {
+      "id": "2027-01-02-show-hn-i-51138590",
+      "status": "waiting",
+      "organizationGuess": "Show HN I"
+    },
+    {
+      "id": "2027-01-02-d0wnp0ur-an-exploit-kit-51134617",
+      "status": "needs-review",
+      "organizationGuess": "D0wnp0ur An exploit kit"
+    }
+  ]
+}
