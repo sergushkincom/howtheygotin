@@ -1,0 +1,33 @@
+{
+  "id": "2027-01-02-zoho-got-51136979",
+  "status": "waiting",
+  "createdAt": "2027-01-02T13:55:22.112Z",
+  "organizationGuess": "Zoho Got",
+  "stories": [
+    {
+      "id": 51136979,
+      "title": "Zoho Got Breached. I'd Packed My Bags",
+      "url": "https://logus.graphics/blog/zoho-breached-already-packed-my-bags/",
+      "createdAt": "2026-12-31T18:41:50Z",
+      "points": 2,
+      "commentCount": 0,
+      "hnUrl": "https://news.ycombinator.com/item?id=51136979"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://logus.graphics/blog/zoho-breached-already-packed-my-bags/",
+      "host": "logus.graphics",
+      "kind": "other",
+      "rank": 6,
+      "foundIn": "story"
+    }
+  ],
+  "primarySources": [],
+  "notes": [
+    "No primary source yet (company, regulator, or researcher). Waiting rather than guessing.",
+    "No LLM_API_KEY secret. Collected candidates and sources only."
+  ],
+  "breakdown": null,
+  "llmUsed": false
+}
